@@ -1,28 +1,38 @@
 @echo off
-chcp 65001 >nul
 setlocal EnableExtensions
+chcp 65001 >nul 2>&1
+title Veridian - Fingerprint System (Portable)
 cd /d "%~dp0"
-title OBSIDIAN FORENSIC - Portable
 
-if not exist "runtime\python\python.exe" goto :broken
-if not exist "runtime\node\node.exe" goto :broken
-if not exist "runtime\pgsql\bin\pg_ctl.exe" goto :broken
+if not exist "runtime\python\python.exe" goto :missing_runtime
+if not exist "app\app.py" goto :missing_app
 
-"%~dp0runtime\python\python.exe" "%~dp0launcher.py"
-set "RC=%ERRORLEVEL%"
+"runtime\python\python.exe" "launcher.py"
+set "EXITCODE=%ERRORLEVEL%"
 
-if not "%RC%"=="0" (
+if not "%EXITCODE%"=="0" (
     echo.
-    echo The application stopped with an error. See the logs folder.
-    echo.
-    pause
+    echo The application exited with code %EXITCODE%.
+    echo Review the message above, then press any key to close.
+    pause >nul
 )
-exit /b %RC%
+endlocal
+exit /b %EXITCODE%
 
-:broken
+:missing_runtime
 echo.
-echo The portable folder is incomplete.
-echo Copy the whole Fingerprint_System_Portable folder again.
+echo ERROR: runtime\python\python.exe was not found.
+echo Copy the complete Fingerprint_System_Portable folder, then try again.
 echo.
 pause
+endlocal
+exit /b 1
+
+:missing_app
+echo.
+echo ERROR: app\app.py was not found.
+echo Copy the complete Fingerprint_System_Portable folder, then try again.
+echo.
+pause
+endlocal
 exit /b 1

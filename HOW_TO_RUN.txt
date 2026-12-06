@@ -1,0 +1,27 @@
+﻿Veridian - Fingerprint System (Portable)
+========================================
+
+طريقة التشغيل:
+1. انسخ مجلد Fingerprint_System_Portable كاملًا إلى الجهاز.
+2. انقر نقرًا مزدوجًا على الملف: Start.bat
+3. انتظر ثوانٍ؛ سيفتح المتصفح تلقائيًا على: http://127.0.0.1:8000
+4. سجّل الدخول:
+   - admin   / Veridian!2026
+   - analyst / Analyst!2026
+   - viewer  / Viewer!2026
+5. لإيقاف البرنامج: أغلق نافذة التشغيل السوداء أو اضغط Ctrl+C.
+
+ملاحظات:
+- لا تحتاج إلى تثبيت Python أو أي برنامج آخر.
+- لا تحتاج إلى إنترنت.
+- لا تغلق نافذة التشغيل أثناء العمل.
+- إذا كان المنفذ 8000 مستخدمًا، سيختار البرنامج منفذًا آخر تلقائيًا
+  ويعرض العنوان الصحيح في نافذة التشغيل.
+- البيانات كلها داخل: app\instance
+- للنسخ الاحتياطي: أغلق البرنامج ثم انسخ مجلد app\instance.
+
+English:
+Double-click Start.bat, wait for the browser to open at
+http://127.0.0.1:8000, and sign in with admin / Veridian!2026.
+Close the console window or press Ctrl+C to stop.
+No installation and no internet connection are required.
